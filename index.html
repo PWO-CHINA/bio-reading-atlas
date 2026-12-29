@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生命科学文献精读与发育图谱合集 | Bio Reading Atlas</title>
+  <style>
+    :root {
+      --bg-paper: #FAF9F5;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3F0E8;
+      --border: #E2DDD2;
+      --border-hover: #B8B09E;
+      --ink-primary: #2B303A;
+      --ink-secondary: #565E6B;
+      --ink-muted: #7C8492;
+      --accent: #4E6E81;
+      --accent-soft: #EBF1F5;
+      --accent-alt: #8C6D62;
+      --accent-alt-soft: #F5EEEB;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    header {
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+      color: var(--ink-primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 720px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 24px rgba(43, 48, 58, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+    }
+
+    .tag-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-warm {
+      background: var(--accent-alt-soft);
+      color: var(--accent-alt);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+      line-height: 1.38;
+      color: var(--ink-primary);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 550;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #3F5A6B;
+      border-color: #3F5A6B;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+      color: var(--ink-primary);
+      border-color: var(--border-hover);
+    }
+
+    .note {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .note strong {
+      color: var(--ink-primary);
+    }
+
+    .note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--ink-primary);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 32px 16px 48px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Bio Reading Atlas</span>
+      <h1>生命科学文献精读与发育图谱合集</h1>
+      <p class="subtitle">
+        用于集中归档并在线浏览人类胚胎发育相关文献的双栏精读批注、交互式发育分期图谱与开放获取参考资料。所有子页面均为纯静态 HTML，按子目录统一托管于 GitHub Pages。
+      </p>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <div class="card-meta">
+          <span class="tag tag-blue">双栏精读批注</span>
+          <span class="tag">eLife 2023/2024</span>
+          <span class="tag">DOI: 10.7554/eLife.88584</span>
+        </div>
+        <h2>人类胚胎脊髓神经管形成与尾部发育（eLife 2023/2024）— 双栏精读批注</h2>
+        <p>
+          完整自包含的单文件双栏精读页，内嵌 7 幅原文图版与中文批注对照，支持直接跳转至双栏阅读区进行精读与查验。
+        </p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./elife-2024-spinal-cord/#bilingual-reading">直达双栏精读</a>
+          <a class="btn btn-secondary" href="./elife-2024-spinal-cord/">从顶部浏览</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="tag tag-warm">交互式图谱</span>
+          <span class="tag">CS1–CS23</span>
+          <span class="tag">含 CSV 与 OA 原文</span>
+        </div>
+        <h2>人类胚胎发育卡内基分期 (CS1–CS23) 综合甘特图</h2>
+        <p>
+          整合卡内基分期时间轴标定切换、体节来源批次与误差棒、顶臀长（CRL）、六大系统发育事件与 24 张内嵌文献显微图；同目录附带结构化 CSV 数据表、BibTeX 引文库及 2 篇 CC BY 4.0 开放获取原文 PDF。
+        </p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./carnegie-stage-gantt/">打开综合甘特图</a>
+          <a class="btn btn-secondary" href="https://github.com/PWO-CHINA/bio-reading-atlas/tree/main/carnegie-stage-gantt" target="_blank" rel="noopener">查看数据与 PDF</a>
+        </div>
+      </article>
+    </main>
+
+    <section class="note">
+      <strong>新增页面目录规范：</strong>后续新增文献笔记或交互式图谱时，无需再新建独立仓库。只需在本仓库下创建一个小写英文连字符子目录（例如 <code>./your-topic/index.html</code>），提交推送并在本页 <code>index.html</code> 中添加一张导航卡片即可自动发布。
+    </section>
+
+    <footer>
+      <span>维护者：<a href="https://github.com/PWO-CHINA" target="_blank" rel="noopener">PWO-CHINA</a></span>
+      <span>源码仓库：<a href="https://github.com/PWO-CHINA/bio-reading-atlas" target="_blank" rel="noopener">PWO-CHINA/bio-reading-atlas</a></span>
+    </footer>
+  </div>
+</body>
+</html>
